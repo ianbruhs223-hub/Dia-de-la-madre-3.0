@@ -1,0 +1,233 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI';
+}
+
+body{
+    overflow:hidden;
+    background: linear-gradient(135deg, #ffdce8, #fff0f5);
+    position:relative;
+}
+
+.pantalla{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:absolute;
+    background: linear-gradient(135deg, #ffdce8, #fff0f5);
+    overflow:hidden;
+}
+
+.active{
+    display:flex;
+}
+
+.madre{
+    width:350px;
+    animation: flotar 4s ease-in-out infinite;
+    z-index:2;
+    position:relative;
+}
+
+button{
+    margin-top:30px;
+    padding:18px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ff4f81;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,0,100,.5);
+    position:relative;
+    z-index:2;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+@keyframes flotar{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+/* SOBRE */
+
+.sobre{
+    width:850px;
+    height:520px;
+    background:#fff0f5;
+    position:relative;
+    cursor:pointer;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 35px rgba(0,0,0,0.15);
+
+    background:#fff0f5;
+    position:relative;
+    cursor:pointer;
+    border-radius:20px;
+    overflow:hidden;
+    z-index:2;
+    position:relative;
+    z-index:2;
+}
+
+.tapa{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff80aa;
+    transform-origin:top;
+    transition:1s;
+}
+
+.sobre.abierto .tapa{
+    transform:rotateX(180deg);
+}
+
+.contenido{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    padding:35px;
+    align-items:center;
+    height:100%;
+}
+
+.contenido img:nth-child(5){
+    grid-column:2;
+}
+
+.contenido img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* MENSAJE */
+
+.mensaje{
+    width:70%;
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.2);
+    z-index:2;
+    position:relative;
+}
+
+.mensaje h1{
+    color:#ff4f81;
+    margin-bottom:20px;
+}
+
+.mensaje p{
+    font-size:22px;
+    line-height:1.8;
+    color:#444;
+}
+
+/* LLUVIA */
+
+.petalo, .corazon{
+    position:absolute;
+    top:-50px;
+    animation:caer linear infinite;
+    z-index: 999;
+}
+
+@keyframes caer{
+    to{
+        transform:translateY(110vh);
+    }
+}
+/* DECORACIONES ESQUINAS PARA TODAS LAS PANTALLAS */
+
+.pantalla::before,
+.pantalla::after{
+    position:absolute;
+    font-size:120px;
+    opacity:0.22;
+    z-index:3;
+    pointer-events:none;
+}
+
+.pantalla::before{
+    content:"💗🌸";
+    top:25px;
+    left:35px;
+}
+
+.pantalla::after{
+    content:"🌸💗";
+    bottom:25px;
+    right:35px;
+}
+/* RESPONSIVE PARA CELULAR */
+
+@media (max-width: 768px){
+
+    .madre{
+        width: 70vw;
+        max-width: 260px;
+    }
+
+    button{
+        padding:14px 28px;
+        font-size:16px;
+        margin-top:25px;
+    }
+
+    .sobre{
+        width:90vw;
+        height:58vh;
+        max-width:360px;
+        max-height:520px;
+    }
+
+    .contenido{
+        padding:18px;
+        gap:10px;
+    }
+
+    .contenido img{
+        height:95px;
+        border-radius:12px;
+    }
+
+    .mensaje{
+        width:90%;
+        padding:28px;
+        border-radius:22px;
+    }
+
+    .mensaje h1{
+        font-size:30px;
+        margin-bottom:18px;
+    }
+
+    .mensaje p{
+        font-size:17px;
+        line-height:1.8;
+    }
+
+    .pantalla::before,
+    .pantalla::after{
+        font-size:70px;
+    }
+
+    .decoracion1,
+    .decoracion2{
+        font-size:45px;
+    }
+}
